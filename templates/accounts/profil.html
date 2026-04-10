@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% block title %}Profil — Blog{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body p-4">
+                <div class="row align-items-center">
+                    <div class="col-md-4 text-center mb-3 mb-md-0">
+                        <i class="bi bi-person-circle text-primary" style="font-size: 6rem;"></i>
+                        <h3 class="mt-2">{{ user.username }}</h3>
+                    </div>
+                    <div class="col-md-8">
+                        <h4 class="mb-3"><i class="bi bi-info-circle me-2"></i>Profil ma'lumotlari</h4>
+                        <table class="table">
+                            <tr>
+                                <td class="fw-bold"><i class="bi bi-person me-2"></i>Foydalanuvchi nomi:</td>
+                                <td>{{ user.username }}</td>
+                            </tr>
+                            <tr>
+                                <td class="fw-bold"><i class="bi bi-envelope me-2"></i>Email:</td>
+                                <td>{{ user.email|default:"Ko'rsatilmagan" }}</td>
+                            </tr>
+                            <tr>
+                                <td class="fw-bold"><i class="bi bi-calendar me-2"></i>Qo'shilgan sana:</td>
+                                <td>{{ user.date_joined|date:"d F, Y" }}</td>
+                            </tr>
+                            <tr>
+                                <td class="fw-bold"><i class="bi bi-file-earmark-text me-2"></i>Postlar soni:</td>
+                                <td>{{ user.postlar.count }}</td>
+                            </tr>
+                            <tr>
+                                <td class="fw-bold"><i class="bi bi-chat me-2"></i>Izohlar soni:</td>
+                                <td>{{ user.izohlar.count }}</td>
+                            </tr>
+                        </table>
+                        <a href="{% url 'blog:mening_postlarim' %}" class="btn btn-primary me-2">
+                            <i class="bi bi-file-earmark-text me-1"></i>Postlarim
+                        </a>
+                        <a href="{% url 'blog:post_yaratish' %}" class="btn btn-outline-primary">
+                            <i class="bi bi-plus-circle me-1"></i>Yangi post
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

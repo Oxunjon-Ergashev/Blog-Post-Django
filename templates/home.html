@@ -1,0 +1,243 @@
+{% extends 'base.html' %}
+
+{% block title %}Bosh sahifa — Blog{% endblock %}
+
+{% block content %}
+
+<!-- Hero bo'lim -->
+<div class="hero-section text-center py-5 mb-5 rounded-4 bg-gradient-primary text-white">
+    <h1 class="display-5 fw-bold mb-3"><i class="bi bi-journal-richtext me-2"></i>Blogga xush kelibsiz!</h1>
+    <p class="lead mb-4">O'z fikrlaringizni yozing, o'qing va dunyo bilan baham ko'ring</p>
+    {% if not user.is_authenticated %}
+    <a href="{% url 'accounts:royxatdan_otish' %}" class="btn btn-light btn-lg px-4 me-2">
+        <i class="bi bi-person-plus me-1"></i>Ro'yxatdan o'tish
+    </a>
+    {% else %}
+    <a href="{% url 'blog:post_yaratish' %}" class="btn btn-light btn-lg px-4 me-2">
+        <i class="bi bi-plus-circle me-1"></i>Yangi post yozish
+    </a>
+    {% endif %}
+    <a href="{% url 'blog:postlar_royxati' %}" class="btn btn-outline-light btn-lg px-4">
+        <i class="bi bi-list-ul me-1"></i>Postlarni ko'rish
+    </a>
+</div>
+
+<!-- Tavsiya qilingan postlar -->
+{% if tavsiya_qilingan %}
+<section class="mb-5">
+    <h2 class="section-title mb-4">
+        <i class="bi bi-star-fill text-warning me-2"></i>Tavsiya qilingan postlar
+    </h2>
+    <div class="row g-4">
+        {% for post in tavsiya_qilingan %}
+        <div class="col-md-6 col-lg-4">
+            <div class="card h-100 shadow-sm border-0 card-hover">
+                {% if post.rasm %}
+                <img src="{{ post.rasm.url }}" class="card-img-top" alt="{{ post.sarlavha }}" style="height: 200px; object-fit: cover;">
+                {% else %}
+                <div class="card-img-top bg-secondary d-flex align-items-center justify-content-center" style="height: 200px;">
+                    <i class="bi bi-image text-white" style="font-size: 3rem;"></i>
+                </div>
+                {% endif %}
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        {% if post.kategoriya %}
+                        <a href="{{ post.kategoriya.get_absolute_url }}" class="badge bg-primary text-decoration-none">{{ post.kategoriya.nomi }}</a>
+                        {% endif %}
+                        <span class="badge bg-warning text-dark"><i class="bi bi-star-fill me-1"></i>Tavsiya</span>
+                    </div>
+                    <h5 class="card-title">
+                        <a href="{{ post.get_absolute_url }}" class="text-decoration-none text-dark">{{ post.sarlavha }}</a>
+                    </h5>
+                    <p class="card-text text-muted small">{{ post.matn|truncatewords:20 }}</p>
+                </div>
+                <div class="card-footer bg-white border-0">
+                    <div class="d-flex justify-content-between align-items-center small text-muted">
+                        <span><i class="bi bi-person me-1"></i>{{ post.muallif.username }}</span>
+                        <span><i class="bi bi-eye me-1"></i>{{ post.korishlar_soni }}</span>
+                        <span><i class="bi bi-chat me-1"></i>{{ post.izohlar_soni }}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+
+<!-- Eng yangi postlar -->
+{% if eng_yangi %}
+<section class="mb-5">
+    <h2 class="section-title mb-4">
+        <i class="bi bi-clock-history text-info me-2"></i>Eng yangi postlar
+    </h2>
+    <div class="row g-4">
+        {% for post in eng_yangi %}
+        <div class="col-md-6 col-lg-4">
+            <div class="card h-100 shadow-sm border-0 card-hover">
+                {% if post.rasm %}
+                <img src="{{ post.rasm.url }}" class="card-img-top" alt="{{ post.sarlavha }}" style="height: 200px; object-fit: cover;">
+                {% else %}
+                <div class="card-img-top bg-light d-flex align-items-center justify-content-center" style="height: 200px;">
+                    <i class="bi bi-image text-secondary" style="font-size: 3rem;"></i>
+                </div>
+                {% endif %}
+                <div class="card-body">
+                    {% if post.kategoriya %}
+                    <a href="{{ post.kategoriya.get_absolute_url }}" class="badge bg-primary text-decoration-none mb-2">{{ post.kategoriya.nomi }}</a>
+                    {% endif %}
+                    <h5 class="card-title">
+                        <a href="{{ post.get_absolute_url }}" class="text-decoration-none text-dark">{{ post.sarlavha }}</a>
+                    </h5>
+                    <p class="card-text text-muted small">{{ post.matn|truncatewords:20 }}</p>
+                </div>
+                <div class="card-footer bg-white border-0">
+                    <div class="d-flex justify-content-between align-items-center small text-muted">
+                        <span><i class="bi bi-person me-1"></i>{{ post.muallif.username }}</span>
+                        <span><i class="bi bi-eye me-1"></i>{{ post.korishlar_soni }}</span>
+                        <span><i class="bi bi-calendar me-1"></i>{{ post.yaratilgan_sana|date:"d.m.Y" }}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+
+<!-- Eng ko'p ko'rilgan postlar -->
+{% if eng_mashhur %}
+<section class="mb-5">
+    <h2 class="section-title mb-4">
+        <i class="bi bi-fire text-danger me-2"></i>Eng ko'p ko'rilgan postlar
+    </h2>
+    <div class="row g-4">
+        {% for post in eng_mashhur %}
+        <div class="col-md-6 col-lg-4">
+            <div class="card h-100 shadow-sm border-0 card-hover">
+                {% if post.rasm %}
+                <img src="{{ post.rasm.url }}" class="card-img-top" alt="{{ post.sarlavha }}" style="height: 200px; object-fit: cover;">
+                {% else %}
+                <div class="card-img-top bg-light d-flex align-items-center justify-content-center" style="height: 200px;">
+                    <i class="bi bi-image text-secondary" style="font-size: 3rem;"></i>
+                </div>
+                {% endif %}
+                <div class="card-body">
+                    {% if post.kategoriya %}
+                    <a href="{{ post.kategoriya.get_absolute_url }}" class="badge bg-danger text-decoration-none mb-2">{{ post.kategoriya.nomi }}</a>
+                    {% endif %}
+                    <h5 class="card-title">
+                        <a href="{{ post.get_absolute_url }}" class="text-decoration-none text-dark">{{ post.sarlavha }}</a>
+                    </h5>
+                    <p class="card-text text-muted small">{{ post.matn|truncatewords:20 }}</p>
+                </div>
+                <div class="card-footer bg-white border-0">
+                    <div class="d-flex justify-content-between align-items-center small text-muted">
+                        <span><i class="bi bi-person me-1"></i>{{ post.muallif.username }}</span>
+                        <span><i class="bi bi-eye me-1"></i>{{ post.korishlar_soni }} ko'rish</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+
+<!-- Haftaning eng ommabop postlari -->
+{% if haftalik_mashhur %}
+<section class="mb-5">
+    <h2 class="section-title mb-4">
+        <i class="bi bi-calendar-week text-success me-2"></i>Haftaning eng ommabop postlari
+    </h2>
+    <div class="row g-4">
+        {% for post in haftalik_mashhur %}
+        <div class="col-md-6 col-lg-4">
+            <div class="card h-100 shadow-sm border-0 card-hover">
+                {% if post.rasm %}
+                <img src="{{ post.rasm.url }}" class="card-img-top" alt="{{ post.sarlavha }}" style="height: 200px; object-fit: cover;">
+                {% else %}
+                <div class="card-img-top bg-light d-flex align-items-center justify-content-center" style="height: 200px;">
+                    <i class="bi bi-image text-secondary" style="font-size: 3rem;"></i>
+                </div>
+                {% endif %}
+                <div class="card-body">
+                    {% if post.kategoriya %}
+                    <a href="{{ post.kategoriya.get_absolute_url }}" class="badge bg-success text-decoration-none mb-2">{{ post.kategoriya.nomi }}</a>
+                    {% endif %}
+                    <h5 class="card-title">
+                        <a href="{{ post.get_absolute_url }}" class="text-decoration-none text-dark">{{ post.sarlavha }}</a>
+                    </h5>
+                    <p class="card-text text-muted small">{{ post.matn|truncatewords:20 }}</p>
+                </div>
+                <div class="card-footer bg-white border-0">
+                    <div class="d-flex justify-content-between align-items-center small text-muted">
+                        <span><i class="bi bi-person me-1"></i>{{ post.muallif.username }}</span>
+                        <span><i class="bi bi-eye me-1"></i>{{ post.korishlar_soni }}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+
+<!-- Oyning eng ommabop postlari -->
+{% if oylik_mashhur %}
+<section class="mb-5">
+    <h2 class="section-title mb-4">
+        <i class="bi bi-calendar-month text-purple me-2"></i>Oyning eng ommabop postlari
+    </h2>
+    <div class="row g-4">
+        {% for post in oylik_mashhur %}
+        <div class="col-md-6 col-lg-4">
+            <div class="card h-100 shadow-sm border-0 card-hover">
+                {% if post.rasm %}
+                <img src="{{ post.rasm.url }}" class="card-img-top" alt="{{ post.sarlavha }}" style="height: 200px; object-fit: cover;">
+                {% else %}
+                <div class="card-img-top bg-light d-flex align-items-center justify-content-center" style="height: 200px;">
+                    <i class="bi bi-image text-secondary" style="font-size: 3rem;"></i>
+                </div>
+                {% endif %}
+                <div class="card-body">
+                    {% if post.kategoriya %}
+                    <a href="{{ post.kategoriya.get_absolute_url }}" class="badge bg-info text-decoration-none mb-2">{{ post.kategoriya.nomi }}</a>
+                    {% endif %}
+                    <h5 class="card-title">
+                        <a href="{{ post.get_absolute_url }}" class="text-decoration-none text-dark">{{ post.sarlavha }}</a>
+                    </h5>
+                    <p class="card-text text-muted small">{{ post.matn|truncatewords:20 }}</p>
+                </div>
+                <div class="card-footer bg-white border-0">
+                    <div class="d-flex justify-content-between align-items-center small text-muted">
+                        <span><i class="bi bi-person me-1"></i>{{ post.muallif.username }}</span>
+                        <span><i class="bi bi-eye me-1"></i>{{ post.korishlar_soni }}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+
+<!-- Agar hech qanday post yo'q bo'lsa -->
+{% if not eng_yangi and not tavsiya_qilingan %}
+<div class="text-center py-5">
+    <i class="bi bi-journal-x text-muted" style="font-size: 4rem;"></i>
+    <h3 class="mt-3 text-muted">Hozircha postlar yo'q</h3>
+    <p class="text-muted">Birinchi bo'lib post yozing!</p>
+    {% if user.is_authenticated %}
+    <a href="{% url 'blog:post_yaratish' %}" class="btn btn-primary">
+        <i class="bi bi-plus-circle me-1"></i>Yangi post yaratish
+    </a>
+    {% else %}
+    <a href="{% url 'accounts:royxatdan_otish' %}" class="btn btn-primary">
+        <i class="bi bi-person-plus me-1"></i>Ro'yxatdan o'ting
+    </a>
+    {% endif %}
+</div>
+{% endif %}
+
+{% endblock %}

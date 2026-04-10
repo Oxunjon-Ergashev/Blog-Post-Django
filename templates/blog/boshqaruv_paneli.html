@@ -1,0 +1,246 @@
+{% extends 'base.html' %}
+
+{% block title %}Boshqaruv paneli — Blog{% endblock %}
+
+{% block content %}
+<!-- Sarlavha -->
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="mb-0">
+        <i class="bi bi-speedometer2 me-2"></i>Boshqaruv paneli
+    </h1>
+    <span class="badge bg-dark fs-6">
+        <i class="bi bi-person-gear me-1"></i>{{ user.username }}
+    </span>
+</div>
+
+<!-- Statistika kartalari -->
+<div class="row g-3 mb-4">
+    <div class="col-6 col-md-4 col-xl-2">
+        <div class="card border-0 shadow-sm h-100 stat-card">
+            <div class="card-body text-center">
+                <i class="bi bi-file-earmark-text text-primary" style="font-size: 2rem;"></i>
+                <h3 class="mt-2 mb-0 fw-bold">{{ jami_postlar }}</h3>
+                <small class="text-muted">Jami postlar</small>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-md-4 col-xl-2">
+        <div class="card border-0 shadow-sm h-100 stat-card">
+            <div class="card-body text-center">
+                <i class="bi bi-check-circle text-success" style="font-size: 2rem;"></i>
+                <h3 class="mt-2 mb-0 fw-bold text-success">{{ tasdiqlangan_postlar }}</h3>
+                <small class="text-muted">Tasdiqlangan</small>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-md-4 col-xl-2">
+        <div class="card border-0 shadow-sm h-100 stat-card">
+            <div class="card-body text-center">
+                <i class="bi bi-hourglass-split text-warning" style="font-size: 2rem;"></i>
+                <h3 class="mt-2 mb-0 fw-bold text-warning">{{ kutilayotgan_postlar }}</h3>
+                <small class="text-muted">Kutilmoqda</small>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-md-4 col-xl-2">
+        <div class="card border-0 shadow-sm h-100 stat-card">
+            <div class="card-body text-center">
+                <i class="bi bi-people text-info" style="font-size: 2rem;"></i>
+                <h3 class="mt-2 mb-0 fw-bold text-info">{{ jami_foydalanuvchilar }}</h3>
+                <small class="text-muted">Foydalanuvchilar</small>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-md-4 col-xl-2">
+        <div class="card border-0 shadow-sm h-100 stat-card">
+            <div class="card-body text-center">
+                <i class="bi bi-chat-dots text-secondary" style="font-size: 2rem;"></i>
+                <h3 class="mt-2 mb-0 fw-bold">{{ jami_izohlar }}</h3>
+                <small class="text-muted">Izohlar</small>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-md-4 col-xl-2">
+        <div class="card border-0 shadow-sm h-100 stat-card">
+            <div class="card-body text-center">
+                <i class="bi bi-grid text-purple" style="font-size: 2rem;"></i>
+                <h3 class="mt-2 mb-0 fw-bold">{{ jami_kategoriyalar }}</h3>
+                <small class="text-muted">Kategoriyalar</small>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Filtr tugmalari -->
+<div class="card border-0 shadow-sm mb-4">
+    <div class="card-body">
+        <div class="d-flex flex-wrap align-items-center gap-2">
+            <span class="fw-bold me-2"><i class="bi bi-funnel me-1"></i>Filtr:</span>
+            <a href="?filtr=kutilayotgan"
+               class="btn btn-sm {% if joriy_filtr == 'kutilayotgan' %}btn-warning{% else %}btn-outline-warning{% endif %}">
+                <i class="bi bi-hourglass-split me-1"></i>Kutilmoqda
+                {% if kutilayotgan_postlar > 0 %}
+                <span class="badge bg-dark ms-1">{{ kutilayotgan_postlar }}</span>
+                {% endif %}
+            </a>
+            <a href="?filtr=tasdiqlangan"
+               class="btn btn-sm {% if joriy_filtr == 'tasdiqlangan' %}btn-success{% else %}btn-outline-success{% endif %}">
+                <i class="bi bi-check-circle me-1"></i>Tasdiqlangan
+            </a>
+            <a href="?filtr=barchasi"
+               class="btn btn-sm {% if joriy_filtr == 'barchasi' %}btn-primary{% else %}btn-outline-primary{% endif %}">
+                <i class="bi bi-list-ul me-1"></i>Barchasi
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- Postlar ro'yxati -->
+{% if postlar %}
+<div class="card border-0 shadow-sm">
+    <div class="card-header bg-white d-flex justify-content-between align-items-center">
+        <h5 class="mb-0">
+            <i class="bi bi-list-check me-2"></i>
+            {% if joriy_filtr == 'kutilayotgan' %}Kutilayotgan postlar
+            {% elif joriy_filtr == 'tasdiqlangan' %}Tasdiqlangan postlar
+            {% else %}Barcha postlar{% endif %}
+        </h5>
+        <span class="badge bg-secondary">{{ postlar|length }} ta</span>
+    </div>
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th style="width: 5%;">#</th>
+                    <th style="width: 30%;">Sarlavha</th>
+                    <th style="width: 12%;">Muallif</th>
+                    <th style="width: 12%;">Kategoriya</th>
+                    <th style="width: 10%;">Holat</th>
+                    <th style="width: 10%;">Sana</th>
+                    <th style="width: 21%;">Amallar</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for post in postlar %}
+                <tr>
+                    <td><span class="text-muted">{{ forloop.counter }}</span></td>
+                    <td>
+                        <a href="{{ post.get_absolute_url }}" class="text-decoration-none fw-bold" target="_blank">
+                            {{ post.sarlavha|truncatewords:8 }}
+                        </a>
+                        {% if post.tavsiya_qilingan %}
+                        <span class="badge bg-warning text-dark ms-1"><i class="bi bi-star-fill"></i></span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        <span class="badge bg-light text-dark">
+                            <i class="bi bi-person me-1"></i>{{ post.muallif.username }}
+                        </span>
+                    </td>
+                    <td>
+                        {% if post.kategoriya %}
+                        <span class="badge bg-primary">{{ post.kategoriya.nomi }}</span>
+                        {% else %}
+                        <span class="text-muted">—</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if post.tasdiqlangan %}
+                        <span class="badge bg-success"><i class="bi bi-check-circle me-1"></i>Tasdiqlangan</span>
+                        {% else %}
+                        <span class="badge bg-warning text-dark"><i class="bi bi-clock me-1"></i>Kutilmoqda</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        <small class="text-muted">{{ post.yaratilgan_sana|date:"d.m.Y" }}</small>
+                    </td>
+                    <td>
+                        <div class="d-flex flex-wrap gap-1">
+                            {% if not post.tasdiqlangan %}
+                            <!-- Tasdiqlash tugmasi -->
+                            <form method="post" action="{% url 'blog:post_tasdiqlash' post.slug %}" class="d-inline">
+                                {% csrf_token %}
+                                <button type="submit" class="btn btn-success btn-sm" title="Tasdiqlash">
+                                    <i class="bi bi-check-lg"></i>
+                                </button>
+                            </form>
+                            {% else %}
+                            <!-- Rad etish tugmasi -->
+                            <form method="post" action="{% url 'blog:post_rad_etish' post.slug %}" class="d-inline">
+                                {% csrf_token %}
+                                <button type="submit" class="btn btn-outline-warning btn-sm" title="Rad etish">
+                                    <i class="bi bi-x-lg"></i>
+                                </button>
+                            </form>
+                            {% endif %}
+
+                            <!-- Tavsiya tugmasi -->
+                            <form method="post" action="{% url 'blog:post_tavsiya' post.slug %}" class="d-inline">
+                                {% csrf_token %}
+                                <button type="submit" class="btn btn-sm {% if post.tavsiya_qilingan %}btn-warning{% else %}btn-outline-secondary{% endif %}" title="{% if post.tavsiya_qilingan %}Tavsiyadan olish{% else %}Tavsiya qilish{% endif %}">
+                                    <i class="bi bi-star{% if post.tavsiya_qilingan %}-fill{% endif %}"></i>
+                                </button>
+                            </form>
+
+                            <!-- Ko'rish -->
+                            <a href="{{ post.get_absolute_url }}" class="btn btn-outline-info btn-sm" title="Ko'rish" target="_blank">
+                                <i class="bi bi-eye"></i>
+                            </a>
+
+                            <!-- O'chirish -->
+                            <button type="button" class="btn btn-outline-danger btn-sm" title="O'chirish"
+                                    data-bs-toggle="modal" data-bs-target="#ochirish-{{ post.pk }}">
+                                <i class="bi bi-trash"></i>
+                            </button>
+
+                            <!-- O'chirish modal -->
+                            <div class="modal fade" id="ochirish-{{ post.pk }}" tabindex="-1">
+                                <div class="modal-dialog modal-dialog-centered">
+                                    <div class="modal-content">
+                                        <div class="modal-header bg-danger text-white">
+                                            <h5 class="modal-title"><i class="bi bi-exclamation-triangle me-2"></i>Postni o'chirish</h5>
+                                            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                                        </div>
+                                        <div class="modal-body text-center">
+                                            <p>Rostdan ham <strong>"{{ post.sarlavha }}"</strong> postini o'chirmoqchimisiz?</p>
+                                            <p class="text-danger small">Bu amalni qaytarib bo'lmaydi!</p>
+                                        </div>
+                                        <div class="modal-footer">
+                                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Bekor qilish</button>
+                                            <form method="post" action="{% url 'blog:admin_post_ochirish' post.slug %}">
+                                                {% csrf_token %}
+                                                <button type="submit" class="btn btn-danger">
+                                                    <i class="bi bi-trash me-1"></i>Ha, o'chirish
+                                                </button>
+                                            </form>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% else %}
+<div class="card border-0 shadow-sm">
+    <div class="card-body text-center py-5">
+        <i class="bi bi-inbox text-muted" style="font-size: 4rem;"></i>
+        <h4 class="mt-3 text-muted">
+            {% if joriy_filtr == 'kutilayotgan' %}
+            Kutilayotgan postlar yo'q
+            {% elif joriy_filtr == 'tasdiqlangan' %}
+            Tasdiqlangan postlar yo'q
+            {% else %}
+            Hozircha postlar yo'q
+            {% endif %}
+        </h4>
+        <p class="text-muted">Barcha postlar tekshirilgan ✅</p>
+    </div>
+</div>
+{% endif %}
+
+{% endblock %}
